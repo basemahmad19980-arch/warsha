@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warsha · Repair shop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='4' y='4' width='8' height='8' fill='%23d9480f' transform='rotate(45 8 8)'/></svg>">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+
+<!-- Login -->
+<section class="login" id="login-view" hidden>
+  <div class="login-art">
+    <div class="wordmark" style="color:#fff"><span class="dot"></span>warsha <span class="ar">ورشة</span></div>
+    <div>
+      <h1>Every device in the shop, <em>and where it is</em>.</h1>
+      <p>Orders, status updates the customer can follow live, CSV import, and an assistant that can actually do the work.</p>
+      <p class="ar" dir="rtl">كل جهاز بالورشة، ووين وصل.</p>
+    </div>
+    <p class="mono" style="font-size:12px">FastAPI · PostgreSQL · Redis · DeepSeek</p>
+  </div>
+  <div class="login-form">
+    <form id="login-form">
+      <h2>Sign in</h2>
+      <div><label for="email">Email</label><input id="email" type="email" value="owner@warsha.demo" required></div>
+      <div><label for="password">Password</label><input id="password" type="password" value="warsha-demo" required></div>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div class="error" id="login-error"></div>
+      <div class="demo-hint">Demo account: <span class="mono">owner@warsha.demo</span> / <span class="mono">warsha-demo</span>. All data is fictional.</div>
+    </form>
+  </div>
+</section>
+
+<!-- App -->
+<section id="app-view" hidden>
+  <div class="top">
+    <div class="wordmark"><span class="dot"></span>warsha <span class="ar">ورشة</span></div>
+    <div class="spacer"></div>
+    <button class="btn" id="ai-toggle">Assistant <kbd>/</kbd></button>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </div>
+
+  <div class="layout" id="layout">
+    <main>
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" placeholder="Code, device, name or phone">
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="spacer"></div>
+        <button class="btn" id="import-btn">Import CSV</button>
+        <button class="btn accent" id="new-btn">New order <kbd style="color:#fff;background:transparent;border-color:#ffffff66">N</kbd></button>
+      </div>
+
+      <table class="table">
+        <thead><tr><th>Order</th><th>Customer</th><th>Device</th><th>Status</th><th class="opt">Technician</th><th class="r">Price (SYP)</th><th class="opt">Updated</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div style="text-align:center;margin-top:14px"><button class="btn" id="more" hidden>Load more</button></div>
+    </main>
+
+    <aside class="ai" id="ai" hidden>
+      <header>
+        <b>Assistant</b><span class="model">deepseek · tools</span>
+        <div style="flex:1"></div>
+        <button class="btn ghost" id="ai-close">Close</button>
+      </header>
+      <div class="msgs" id="msgs">
+        <div class="msg bot"><div class="text">Ask about orders or tell me what to do. I can search, open, create and move orders. Arabic or English.</div></div>
+        <div class="suggest" id="suggest">
+          <button>What is ready for pickup?</button>
+          <button>شو الأجهزة يلي ناطرة قطع؟</button>
+          <button>How much did we make this month?</button>
+        </div>
+      </div>
+      <form id="ai-form"><input id="ai-input" placeholder="Ask or give an instruction…" autocomplete="off"><button class="btn primary">Send</button></form>
+    </aside>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer"></aside>
+</section>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

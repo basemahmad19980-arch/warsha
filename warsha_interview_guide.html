@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warsha | دليل المشروع وأسئلة المقابلة</title>
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#111c34; --card:#16233f; --card2:#1b2a4a;
+    --text:#e8eefc; --muted:#9fb0d0; --line:#2a3b5f;
+    --accent:#38bdf8; --accent2:#22d3ee; --ok:#34d399; --warn:#fbbf24; --bad:#fb7185;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 80% -10%, #1d3a6b 0%, transparent 60%), var(--bg);
+    color:var(--text); font-family:"Segoe UI", Tahoma, Arial, sans-serif; line-height:1.9;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 18px 80px}
+  header.hero{
+    background:linear-gradient(135deg, rgba(56,189,248,.15), rgba(34,211,238,.04));
+    border:1px solid var(--line); border-radius:24px; padding:34px 28px; margin-bottom:24px;
+    position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:"WR-"; position:absolute; left:20px; bottom:-38px; font-size:150px; font-weight:900;
+    color:rgba(56,189,248,.07); letter-spacing:-6px; pointer-events:none;
+  }
+  h1{margin:0 0 8px; font-size:clamp(28px,4vw,44px); letter-spacing:-.5px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted); margin:0 0 18px; max-width:760px; font-size:17px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px}
+  .badge{
+    display:inline-block; padding:4px 12px; border-radius:999px; font-size:13px;
+    background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); color:#bfe9ff;
+  }
+  .badge.green{background:rgba(52,211,153,.1); border-color:rgba(52,211,153,.35); color:#bbf7e1}
+  .badge.gold{background:rgba(251,191,36,.1); border-color:rgba(251,191,36,.35); color:#fde8b0}
+  nav.toc{
+    display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    position:sticky; top:8px; z-index:20; backdrop-filter:blur(8px);
+  }
+  nav.toc a{
+    color:var(--text); text-decoration:none; font-size:14px; padding:6px 12px; border-radius:10px;
+    border:1px solid transparent; transition:.15s;
+  }
+  nav.toc a:hover{background:rgba(56,189,248,.12); border-color:rgba(56,189,248,.3); color:#fff}
+  section{margin-bottom:30px}
+  h2{
+    font-size:24px; margin:0 0 14px; padding-inline-start:14px; border-inline-start:4px solid var(--accent);
+    display:flex; align-items:center; gap:10px;
+  }
+  h3{font-size:18px; margin:18px 0 8px; color:#d7e6ff}
+  p{margin:8px 0; color:#dbe6fa}
+  .muted{color:var(--muted)}
+  .grid{display:grid; gap:14px}
+  .grid.two{grid-template-columns:repeat(auto-fit, minmax(300px,1fr))}
+  .grid.three{grid-template-columns:repeat(auto-fit, minmax(220px,1fr))}
+  .card{
+    background:linear-gradient(180deg, var(--card), var(--card2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px;
+  }
+  .card h4{margin:0 0 8px; font-size:16px; color:var(--accent2)}
+  .card p{margin:0; color:var(--muted); font-size:14.5px}
+  .stat{display:flex; flex-direction:column; gap:2px}
+  .stat b{font-size:26px; color:#fff; line-height:1.2}
+  .stat span{font-size:13.5px; color:var(--muted)}
+  .note{
+    border:1px solid rgba(251,191,36,.35); background:rgba(251,191,36,.08);
+    border-radius:14px; padding:12px 16px; margin:12px 0; color:#fde8b0; font-size:14.5px;
+  }
+  .note.blue{border-color:rgba(56,189,248,.35); background:rgba(56,189,248,.08); color:#cdefff}
+  .note.green{border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.08); color:#c9f7e5}
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:14.5px}
+  th,td{padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:rgba(56,189,248,.08); color:#cdefff; font-weight:600; white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td code, p code, li code{background:rgba(56,189,248,.12); color:#a9e6ff; padding:1px 6px; border-radius:6px; font-family:Consolas, "Courier New", monospace; font-size:13px; direction:ltr; display:inline-block}
+  pre{
+    background:#0a1224; border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+    overflow:auto; direction:ltr; text-align:left; font-family:Consolas, "Cascadia Code", monospace;
+    font-size:13.5px; line-height:1.7; color:#cfe6ff; margin:10px 0;
+  }
+  pre .c{color:#7f93b8}
+  pre .k{color:#7dd3fc}
+  pre .s{color:#86efac}
+  ul,ol{margin:8px 0; padding-inline-start:22px}
+  li{margin:4px 0; color:#dbe6fa}
+  .flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0}
+  .flow .st{padding:6px 12px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); font-size:13px; direction:ltr; font-family:Consolas,monospace}
+  .flow .ar{color:var(--muted)}
+  .qa{display:grid; gap:10px}
+  details.q{
+    background:linear-gradient(180deg, var(--card), var(--card2));
+    border:1px solid var(--line); border-radius:14px; padding:0; overflow:hidden;
+  }
+  details.q summary{
+    cursor:pointer; padding:14px 16px; font-weight:600; color:#eaf3ff; list-style:none;
+    display:flex; gap:10px; align-items:flex-start; font-size:15.5px;
+  }
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{
+    content:"؟"; flex:0 0 26px; height:26px; border-radius:8px; display:grid; place-items:center;
+    background:rgba(56,189,248,.15); color:var(--accent); font-size:14px; margin-top:2px;
+  }
+  details.q[open] summary::before{content:"✓"; background:rgba(52,211,153,.15); color:var(--ok)}
+  details.q .a{padding:0 16px 16px; color:#c9d8f2; font-size:15px; border-top:1px dashed var(--line); padding-top:12px}
+  details.q .a p:first-child{margin-top:0}
+  .tag{font-size:11.5px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-inline-start:6px; white-space:nowrap; vertical-align:middle}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr} }
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px}
+  button{
+    background:rgba(56,189,248,.14); color:#d8f2ff; border:1px solid rgba(56,189,248,.4);
+    padding:8px 14px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:14px;
+  }
+  button:hover{background:rgba(56,189,248,.24)}
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
+  .ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+  .kbd{font-family:Consolas,monospace; font-size:13px}
+  @media print{
+    body{background:#fff; color:#111}
+    .wrap{max-width:none; padding:0}
+    nav.toc,.toolbar{display:none}
+    header.hero,.card,details.q,table,.note{background:#fff !important; color:#111 !important; border-color:#ccc !important; box-shadow:none}
+    .sub,.muted,.card p,details.q .a,li,p,td{color:#222 !important}
+    details.q{break-inside:avoid}
+    details.q summary{color:#000}
+    h1 span,h2,.card h4{color:#0b5f8a !important}
+    pre{background:#f4f6fa !important; color:#111 !important; border-color:#ccc}
+    details{open:true}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Warsha <span>· ورشة</span></h1>
+  <p class="sub">
+    نظام إدارة ورشة إصلاح هواتف ولابتوبات: تسجيل الأجهزة، تتبّع مباشر للعميل عبر رمز قصير،
+    استيراد ملفات CSV، وإدارة كاملة للطلبات عبر API احترافي مع مساعد ذكاء اصطناعي يفهم العربية والإنجليزية.
+    هذا الملف يشرح المشروع من الصفر، ثم يجهّزك لمقابلة العمل بأسئلة وأجوبة جاهزة.
+  </p>
+  <div class="badges">
+    <span class="badge">FastAPI</span>
+    <span class="badge">SQLAlchemy 2.0 Async</span>
+    <span class="badge">PostgreSQL / SQLite</span>
+    <span class="badge">Redis</span>
+    <span class="badge">JWT + Argon2</span>
+    <span class="badge">SSE</span>
+    <span class="badge">DeepSeek Tool Calling</span>
+    <span class="badge green">Docker + CI</span>
+    <span class="badge gold">18 tests passing</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#summary">الملخص</a>
+  <a href="#run">تشغيل المشروع</a>
+  <a href="#features">الميزات</a>
+  <a href="#stack">التقنيات</a>
+  <a href="#arch">الهيكلية</a>
+  <a href="#api">واجهات API</a>
+  <a href="#decisions">قرارات هندسية</a>
+  <a href="#qa">أسئلة المقابلة</a>
+  <a href="#behavioral">أسئلة سلوكية</a>
+  <a href="#ask">أسئلة تسألها أنت</a>
+  <a href="#english">English Answers</a>
+  <a href="#improve">نقاط التطوير</a>
+</nav>
+
+<section id="summary">
+  <h2>1) الملخص التنفيذي</h2>
+  <div class="grid three">
+    <div class="card stat"><b>16</b><span>طلباً تجريبياً جاهزاً في البيانات الأولية</span></div>
+    <div class="card stat"><b>18</b><span>اختبار pytest ناجح بدون إنترنت</span></div>
+    <div class="card stat"><b>5</b><span>أدوات يستدعيها مساعد الذكاء الاصطناعي</span></div>
+  </div>
+  <p style="margin-top:14px">
+    <b>Warsha</b> هو الـ Backend (مع واجهة ويب بسيطة مدمجة) لورشة إصلاح أجهزة.
+    الموظف يسجّل دخوله، يستقبل الجهاز من الزبون، يسجّل العطل والسعر، وينقل الطلب بين مراحل الإصلاح.
+    الزبون لا يحتاج حساباً: يعطيه الموظف رمزاً قصيراً مثل <span class="ltr">WR-7K3FQ</span>،
+    ويفتح الزبون صفحة <code>/t/WR-7K3FQ</code> على هاتفه ليرى حالة جهازه لحظياً (بدون أسعار وبدون بيانات حساسة).
+    إضافةً لذلك يوجد مساعد ذكاء اصطناعي (DeepSeek) يستطيع البحث عن الطلبات، إنشاؤها، تغيير حالتها،
+    وعرض إحصائيات الورشة بالعربية أو الإنجليزية — لكنه لا يتجاوز قواعد العمل أبداً لأنه يستعمل نفس دوال الـ API.
+  </p>
+  <div class="note blue">
+    <b>حساب الديمو:</b> <span class="ltr">owner@warsha.demo</span> / <span class="ltr">warsha-demo</span>
+    &nbsp;·&nbsp; <b>الداشبورد:</b> <span class="ltr">http://localhost:8000</span>
+    &nbsp;·&nbsp; <b>توثيق الـ API:</b> <span class="ltr">http://localhost:8000/docs</span>
+    &nbsp;·&nbsp; كل البيانات وهمية.
+  </div>
+</section>
+
+<section id="run">
+  <h2>2) كيف تشغّل المشروع</h2>
+  <div class="note green">
+    <b>الحالة الآن:</b> المشروع مشغّل فعلياً على جهازك على <span class="ltr">http://localhost:8000</span>.
+    لأن Docker Desktop لم يكن جاهزاً وRedis غير مثبّت، تم تشغيل نسخة محلية:
+    SQLite لقاعدة البيانات + خادم Redis وهمي (fakeredis TCP) على المنفذ 6379. البيانات التجريبية أُضيفت تلقائياً.
+  </div>
+
+  <h3>أ) التشغيل الحالي على هذا الجهاز (بدون Docker)</h3>
+  <p>من مجلد المشروع <code>C:\Users\Restart Center\Desktop\warsha\warsha</code>:</p>
+  <pre><span class="c"># 1) تثبيت الاعتماديات (تم فعلاً)</span>
+uv sync
+
+<span class="c"># 2) إنشاء الجداول (Alembic)</span>
+uv run alembic upgrade head
+
+<span class="c"># 3) تشغيل Redis وهمي + السيرفر معاً</span>
+.venv\Scripts\python.exe "C:\Users\Restart Center\AppData\Local\Temp\opencode\run_warsha.py"
+
+<span class="c"># 4) للتأكد</span>
+curl http://localhost:8000/health
+curl http://localhost:8000/ready</pre>
+  <p><b>لإيقاف السيرفر الحالي:</b></p>
+  <pre>Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*run_warsha.py*' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }</pre>
+
+  <h3>ب) الطريقة القياسية عبر Docker (عندما يعمل Docker Desktop)</h3>
+  <pre><span class="c"># Docker يشغّل API + PostgreSQL + Redis معاً</span>
+docker compose up -d --build</pre>
+  <p>
+    ملف <code>.env</code> موجود الآن بالقيم الافتراضية (مفتاح DeepSeek فارغ).
+    ضع مفتاحك في <code>DEEPSEEK_API_KEY</code> ثم أعد التشغيل لتفعيل المساعد.
+    يوجد أيضاً <code>.env.example</code> كقالب. ملف <code>.env</code> مستثنى من Git عبر <code>.gitignore</code>.
+  </p>
+
+  <h3>ج) الاختبارات والفحص</h3>
+  <pre>uv run pytest -q          <span class="c"># 18 اختباراً: fakeredis + DeepSeek وهمي، بدون إنترنت</span>
+uv run ruff check .       <span class="c"># فحص الستايل والأخطاء</span>
+uv run python scripts/smoke_test.py http://localhost:8000   <span class="c"># فحص شامل ضد سيرفر شغّال (يحتاج مفتاح DeepSeek)</span></pre>
+
+  <h3>د) النشر (Deploy)</h3>
+  <ul>
+    <li><b>مجاناً بدون بطاقة:</b> Render (Docker web service) + Neon (PostgreSQL) + Upstash (Redis) — عبر ملف <code>render.yaml</code>.</li>
+    <li><b>VPS صغير:</b> Docker Compose + Caddy لشهادة HTTPS تلقائية.</li>
+    <li>مهم: في الإنتاج <code>COOKIE_SECURE=true</code>، <code>JWT_SECRET</code> قوي، و<code>SEED_DEMO_DATA=false</code> إن كانت ورشة حقيقية.</li>
+  </ul>
+</section>
+
+<section id="features">
+  <h2>3) الميزات الرئيسية</h2>
+  <div class="grid two">
+    <div class="card"><h4>مصادقة وأدوار</h4><p>تسجيل دخول OAuth2 Password Flow. Access Token من نوع JWT لمدة 15 دقيقة، وRefresh Token في HttpOnly Cookie مع تدوير (Rotation) وإبطال عبر Redis. كلمات المرور مُشفّرة بـ Argon2. الأدوار: <b>owner</b> (حذف، استيراد CSV، إضافة موظفين) و<b>technician</b> (إنشاء وتعديل الطلبات).</p></div>
+    <div class="card"><h4>إدارة طلبات الإصلاح</h4><p>CRUD كامل مع <code>PATCH</code> جزئي. آلة حالات صارمة: أي انتقال غير مسموح يرجع <code>409</code> مع رسالة توضح المسموح التالي.</p></div>
+    <div class="card"><h4>تتبّع مباشر للعميل</h4><p>صفحة عامة <code>/t/{code}</code> بدون تسجيل دخول. تُخفي رقم الهاتف (تظهر أول 3 أرقام وآخر رقمان فقط) ولا تُظهر السعر. التحديثات تصل لحظياً عبر Server-Sent Events تعمل فوق Redis Pub/Sub.</p></div>
+    <div class="card"><h4>رسائل SMS (محاكاة)</h4><p>كل تغيير حالة مهم (received / waiting_parts / ready) ينشئ صف SMS في قاعدة البيانات ضمن نفس المعاملة، ويُرسل بعد الاستجابة عبر <code>BackgroundTasks</code>. الربط مع بوّابة حقيقية يكون في <code>send_sms</code>.</p></div>
+    <div class="card"><h4>استيراد CSV</h4><p>يرفض الملفات أكبر من 1MB أو غير UTF-8. الصفوف السليمة تُحفظ، والخاطئة تُرجع برقم السطر وسبب الخطأ باستخدام نفس قواعد Pydantic. الحد الأقصى 1MB.</p></div>
+    <div class="card"><h4>مساعد ذكاء اصطناعي</h4><p>DeepSeek عبر Tool Calling مع 5 أدوات: <code>search_orders</code>، <code>get_order</code>، <code>create_order</code>، <code>change_status</code>، <code>shop_stats</code>. يستدعي نفس دوال الأعمال في <code>orders.py</code> فلا يمكنه كسر القواعد. يرد بلغة آخر رسالة (عربي/إنجليزي).</p></div>
+    <div class="card"><h4>حماية ومرونة</h4><p>Rate Limiting عبر Redis: الدخول 5/دقيقة، التتبع 30/دقيقة، SSE 10/دقيقة، المساعد 20/دقيقة. Idempotency Keys لمنع تكرار الطلبات. Cache-aside لإحصائيات اللوحة (60 ثانية).</p></div>
+    <div class="card"><h4>جاهزية للإنتاج</h4><p>Async SQLAlchemy 2.0، Alembic Migrations، Middleware لـ Request ID والتوقيت وهيدرات أمان، <code>/health</code> و<code>/ready</code>، Docker متعدد المراحل بمستخدم غير root، GitHub Actions CI.</p></div>
+  </div>
+</section>
+
+<section id="stack">
+  <h2>4) التقنيات ولماذا اختيرت</h2>
+  <table>
+    <thead><tr><th>التقنية</th><th>الاستخدام</th><th>السبب / الفائدة</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">FastAPI</td><td>إطار الـ API</td><td>أداء عالٍ، Async أصلي، توثيق OpenAPI تلقائي، تحقق عبر Pydantic.</td></tr>
+      <tr><td class="ltr">SQLAlchemy 2.0 Async</td><td>ORM وقاعدة البيانات</td><td>استعلامات غير حاجزة، <code>selectinload</code> لتجنب مشكلة N+1، دعم <code>FOR UPDATE</code>.</td></tr>
+      <tr><td class="ltr">Alembic</td><td>إدارة الهجرات (Migrations)</td><td>تتبع تغييرات المخطط وتطبيقها تلقائياً عند النشر.</td></tr>
+      <tr><td class="ltr">PostgreSQL / SQLite</td><td>التخزين</td><td>Postgres في Docker/الإنتاج، وSQLite (aiosqlite) للتطوير والاختبارات السريعة.</td></tr>
+      <tr><td class="ltr">Redis</td><td>Rate limit، Idempotency، Cache، Pub/Sub، إبطال Refresh</td><td>عمليات ذرية سريعة + Pub/Sub لتوزيع الأحداث بين العمال (workers).</td></tr>
+      <tr><td class="ltr">PyJWT + pwdlib[argon2]</td><td>المصادقة والتشفير</td><td>JWT موقّع HS256، وتجزئة كلمات مرور حديثة مقاومة للـ GPU.</td></tr>
+      <tr><td class="ltr">DeepSeek (OpenAI SDK)</td><td>المساعد الذكي</td><td>واجهة متوافقة مع OpenAI، Tool Calling، رخيص ويعمل من سوريا.</td></tr>
+      <tr><td class="ltr">SSE</td><td>التحديث اللحظي</td><td>اتجاه واحد من السيرفر للعميل، أبسط من WebSocket ويكفي للتتبع.</td></tr>
+      <tr><td class="ltr">Docker Compose</td><td>تشغيل موحّد</td><td>يشغّل API + DB + Redis بأمر واحد وبيئات متطابقة.</td></tr>
+      <tr><td class="ltr">uv + pytest + ruff</td><td>الحزم والاختبار والجودة</td><td>تثبيت سريع وقفل إصدارات (<code>uv.lock</code>)، اختبارات وفحص ستايل.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="arch">
+  <h2>5) هيكلية المشروع والملفات</h2>
+  <pre>warsha/
+├── app/
+│   ├── main.py       <span class="c"># إنشاء التطبيق، lifespan، middleware، /health، /ready</span>
+│   ├── config.py     <span class="c"># إعدادات من متغيرات البيئة عبر pydantic-settings</span>
+│   ├── db.py         <span class="c"># محرك SQLAlchemy، الجلسات، عميل Redis، الاعتماديات DB/Cache</span>
+│   ├── models.py     <span class="c"># الجداول: users, customers, orders, events, sms + آلة الحالات</span>
+│   ├── schemas.py    <span class="c"># نماذج Pydantic للطلب والاستجابة والتحقق</span>
+│   ├── auth.py       <span class="c"># تسجيل الدخول، JWT، Refresh Rotation، الأدوار</span>
+│   ├── orders.py     <span class="c"># منطق الطلبات + المسارات + CSV + الإحصائيات</span>
+│   ├── track.py      <span class="c"># التتبع العام + بث SSE</span>
+│   ├── assistant.py  <span class="c"># المساعد الذكي وأدواته</span>
+│   ├── limits.py     <span class="c"># Rate limiting + Idempotency</span>
+│   └── seed.py       <span class="c"># بيانات تجريبية واقعية (16 طلباً)</span>
+├── static/           <span class="c"># dashboard + صفحة التتبع (HTML/CSS/JS)</span>
+├── migrations/       <span class="c"># Alembic</span>
+├── tests/            <span class="c"># 18 اختباراً</span>
+├── scripts/smoke_test.py
+├── Dockerfile        <span class="c"># متعدد المراحل، مستخدم غير root</span>
+├── docker-compose.yml
+├── render.yaml
+├── DEPLOY.md / README.md
+└── .env / .env.example</pre>
+
+  <h3>جداول قاعدة البيانات</h3>
+  <table>
+    <thead><tr><th>الجدول</th><th>الأعمدة المهمة</th><th>ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">users</td><td>id, name, email (unique), password_hash, role</td><td>الدور: owner أو technician</td></tr>
+      <tr><td class="ltr">customers</td><td>id, name, phone (unique)</td><td>العميل يُعاد استخدامه حسب رقم الهاتف</td></tr>
+      <tr><td class="ltr">orders</td><td>id, code (unique), customer_id, technician_id, device, issue, price, status, timestamps</td><td>السعر بالليرة السورية، الحالة مفهرسة</td></tr>
+      <tr><td class="ltr">events</td><td>id, order_id (CASCADE), status, note, created_at</td><td>سجل كامل لتاريخ الحالات</td></tr>
+      <tr><td class="ltr">sms</td><td>id, order_id (CASCADE), phone, text, created_at</td><td>طابور/سجل الرسائل المرسلة</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="api">
+  <h2>6) مرجع سريع لواجهات API</h2>
+  <table>
+    <thead><tr><th>Method</th><th>المسار</th><th>الوصف</th><th>الصلاحية</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/auth/login</td><td>تسجيل الدخول (OAuth2 form) وإرجاع access + زرع refresh cookie</td><td>عام (5/دقيقة)</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/auth/refresh</td><td>تدوير Refresh Token وإصدار access جديد</td><td>Cookie</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/auth/logout</td><td>إبطال Refresh Token وحذف الكوكي</td><td>Cookie</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/auth/me</td><td>بيانات المستخدم الحالي</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">GET / POST</td><td class="ltr">/api/users</td><td>عرض / إضافة موظفين</td><td>عرض: مسجّل · إضافة: owner</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/orders</td><td>قائمة مع فلترة status / q / technician_id / cursor / limit</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/orders</td><td>إنشاء طلب (يدعم Idempotency-Key)</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">GET / PATCH / DELETE</td><td class="ltr">/api/orders/{code}</td><td>عرض / تعديل جزئي / حذف</td><td>DELETE: owner فقط</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/orders/{code}/status</td><td>تغيير الحالة حسب آلة الحالات</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/orders/import</td><td>استيراد CSV</td><td>owner فقط</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/stats</td><td>إحصائيات الورشة (مخزنة 60 ثانية)</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/sms</td><td>آخر الرسائل</td><td>مسجّل</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/track/{code}</td><td>تتبع عام بدون بيانات حساسة</td><td>عام (30/دقيقة)</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/api/track/{code}/live</td><td>بث SSE لحالة الطلب</td><td>عام (10/دقيقة)</td></tr>
+      <tr><td class="ltr">POST</td><td class="ltr">/api/assistant/chat</td><td>محادثة المساعد الذكي</td><td>مسجّل (20/دقيقة)</td></tr>
+      <tr><td class="ltr">GET</td><td class="ltr">/health · /ready</td><td>فحص الحياة والجاهزية</td><td>عام</td></tr>
+    </tbody>
+  </table>
+
+  <h3>آلة حالات الطلب</h3>
+  <div class="flow">
+    <span class="st">received</span><span class="ar">←</span>
+    <span class="st">diagnosing</span><span class="ar">←</span>
+    <span class="st">waiting_parts</span><span class="ar">←</span>
+    <span class="st">repairing</span><span class="ar">←</span>
+    <span class="st">ready</span><span class="ar">←</span>
+    <span class="st">delivered</span>
+  </div>
+  <p class="muted">مع إمكانية الإلغاء <code>cancelled</code> من الحالات الأولى، والعودة من <code>repairing</code> إلى <code>waiting_parts</code> إذا احتاج الجهاز قطعة إضافية. أي انتقال آخر يُرفض برمز <code>409</code>.</p>
+</section>
+
+<section id="decisions">
+  <h2>7) قرارات هندسية تستحق الحديث عنها</h2>
+  <div class="grid two">
+    <div class="card"><h4>قواعد العمل في مكان واحد</h4><p>الـ API والمساعد الذكي يستدعيان نفس الدوال في <code>orders.py</code> (مثل <code>change_status</code> و<code>create_order</code>). هذا يمنع ازدواجية القواعد ويضمن أن الذكاء الاصطناعي لا يستطيع مثلاً نقل طلب من <code>received</code> إلى <code>delivered</code> مباشرة.</p></div>
+    <div class="card"><h4>Refresh Token Rotation</h4><p>كل Refresh Token له <code>jti</code> مخزّن في Redis. عند استخدامه يُحذف ذرياً عبر <code>getdel</code> ويُصدر غيره؛ أي محاولة إعادة استخدام تفشل برمز 401. هذا يقلل خطر سرقة التوكن.</p></div>
+    <div class="card"><h4>Idempotency Keys</h4><p>عند إرسال <code>Idempotency-Key</code> مع طلب الإنشاء، يُخزَّن بصمة الجسم (SHA-256) والنتيجة في Redis لمدة 24 ساعة. إعادة المحاولة بنفس المفتاح والجسم تُرجع نفس الطلب، وبجسم مختلف تُرجع 422، وأثناء التنفيذ 409.</p></div>
+    <div class="card"><h4>التزامن (Concurrency)</h4><p>تغيير الحالة يستخدم <code>SELECT ... FOR UPDATE</code> لقفل صف الطلب داخل المعاملة، لمنع موظفين من تغيير الحالة في آن واحد. على PostgreSQL هذا قفل صفّي حقيقي؛ SQLite يتسلسل على مستوى الكتابة أساساً.</p></div>
+    <div class="card"><h4>SSE فوق Redis Pub/Sub</h4><p>عند تغيير الحالة يُنشر حدث على قناة <code>order:{code}</code>. صفحة التتبع مشتركة بالقناة وتستقبل الحدث فوراً. لأن النشر عبر Redis، يعمل ذلك حتى مع وجود عدة عمّال (workers) على خوادم مختلفة، مع رسالة ping كل 15 ثانية لإبقاء الاتصال حياً.</p></div>
+    <div class="card"><h4>Rate Limiting ذرّي</h4><p>المفتاح <code>rate:{name}:{ip}</code> مع <code>INCR</code> و<code>EXPIRE</code> عند أول استخدام. عند التجاوز يُرجع 429 مع ترويسة <code>Retry-After</code> مبنية على TTL المتبقي.</p></div>
+    <div class="card"><h4>Cache-Aside للإحصائيات</h4><p>تُقرأ الإحصائيات من Redis إن وُجدت، وإلا تُحسب من قاعدة البيانات وتُخزن 60 ثانية. أي إنشاء أو تعديل أو تغيير حالة أو حذف يحذف المفتاح <code>stats</code> فوراً.</p></div>
+    <div class="card"><h4>Seed آمن للعمال المتعددين</h4><p>عند الإقلاع تُضاف البيانات التجريبية مرة واحدة فقط: قفل Redis <code>seed-lock</code> عبر <code>SET NX EX 30</code> يضمن ألا يتسابق عدة عمال على الإدخال، إضافة إلى التحقق من وجود مستخدمين.</p></div>
+  </div>
+</section>
+
+<section id="qa">
+  <h2>8) أسئلة وأجوبة المقابلة التقنية</h2>
+  <div class="toolbar">
+    <button onclick="document.querySelectorAll('details.q').forEach(d=>d.open=true)">إظهار كل الأجوبة</button>
+    <button onclick="document.querySelectorAll('details.q').forEach(d=>d.open=false)">إخفاء كل الأجوبة</button>
+    <button onclick="window.print()">طباعة / حفظ PDF</button>
+  </div>
+  <div class="qa">
+
+    <details class="q" open><summary>حدّثني عن هذا المشروع.</summary><div class="a">
+      <p><b>الإجابة المقترحة:</b> Warsha هو Backend لنظام ورشة صيانة هواتف ولابتوبات، مبني بـ FastAPI وSQLAlchemy Async. يغطي دورة حياة الطلب كاملة من استلام الجهاز حتى التسليم، مع آلة حالات صارمة، مصادقة JWT مع Refresh Token Rotation، تتبع عام للزبون عبر رمز قصير وتحديثات لحظية بـ SSE عبر Redis Pub/Sub، استيراد CSV، Rate Limiting، Idempotency، ومساعد ذكاء اصطناعي بـ Tool Calling يستخدم نفس دوال الأعمال. المشروع مغطى بـ 18 اختباراً تعمل بدون إنترنت، ومنشور كـ Docker image متعدد المراحل.</p>
+    </div></details>
+
+    <details class="q"><summary>لماذا اخترت FastAPI بدل Flask أو Django؟</summary><div class="a">
+      <p>FastAPI يعطيني Async أصلياً مناسباً لعمليات قاعدة البيانات وRedis والاتصالات المفتوحة مثل SSE، مع تحقق تلقائي عبر Pydantic وتوثيق OpenAPI جاهز. Flask ليس Async بطبيعته ويحتاج إضافات، وDjango أثقل من اللازم لواجهة API خالصة. كما أن الاعتماديات (Depends) جعلت الكود نظيفاً: <code>DB</code> و<code>Cache</code> و<code>CurrentUser</code> تُحقن تلقائياً.</p>
+    </div></details>
+
+    <details class="q"><summary>اشرح تدفق المصادقة في مشروعك.</summary><div class="a">
+      <p>المستخدم يرسل البريد وكلمة المرور إلى <code>/api/auth/login</code> (OAuth2 Password Flow). نتحقق من كلمة المرور بـ Argon2 عبر pwdlib. عند النجاح نصدر:</p>
+      <ul>
+        <li><b>Access Token</b>: JWT موقّع HS256 عمره 15 دقيقة، يُرسل في ترويسة <code>Authorization: Bearer</code>.</li>
+        <li><b>Refresh Token</b>: JWT عمره 7 أيام، يُخزن في Cookie من نوع HttpOnly + SameSite=Strict + path=/api/auth، ويُخزن معرّفه jti في Redis.</li>
+      </ul>
+      <p>عند انتهاء الـ Access يمكن للعميل استخدام <code>/api/auth/refresh</code>؛ نتحقق من التوكن ونحذف الـ jti ذرياً من Redis عبر <code>getdel</code> ثم نصدر زوجاً جديداً. إعادة استخدام Refresh قديم تفشل لأن الـ jti محذوف. تسجيل الخروج يحذف الـ jti والكوكي.</p>
+    </div></details>
+
+    <details class="q"><summary>لماذا Access قصير وRefresh طويل؟ وما فائدة HttpOnly؟</summary><div class="a">
+      <p>Access قصير يقلل نافذة الضرر إذا سُرّب، لكنه مزعج للمستخدم لو كان وحده. الـ Refresh يسمح بجلسة طويلة دون تخزينه في JavaScript، لأن HttpOnly يمنع قراءته عبر XSS. SameSite=Strict يقلل CSRF، و<code>COOKIE_SECURE</code> يفعّل الإرسال عبر HTTPS فقط في الإنتاج.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تخزن كلمات المرور؟</summary><div class="a">
+      <p>باستخدام Argon2 عبر مكتبة <code>pwdlib</code> مع <code>PasswordHash.recommended()</code>. لا نخزن كلمة المرور أبداً بل الهاش فقط، والمقارنة تتم عبر <code>verify</code> المقاومة لهجمات التوقيت. Argon2 مقاوم للـ GPU/ASIC بسبب استهلاك الذاكرة، وهو المعيار الحالي الأفضل.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تنفذ الأدوار (Authorization)؟</summary><div class="a">
+      <p>عمود <code>role</code> في جدول المستخدمين. اعتماديتان في FastAPI: <code>CurrentUser</code> تتحقق من صحة التوكن وتجيب المستخدم، و<code>Owner</code> تبني عليها وترفض غير المالك برمز 403. عمليات الحذف واستيراد CSV وإضافة الموظفين تتطلب Owner، بينما الإنشاء والتعديل متاحان للفنيين أيضاً.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تضمن أن حالات الطلب صحيحة؟</summary><div class="a">
+      <p>عبر قاموس <code>NEXT_STATUS</code> في <code>models.py</code> يحدد لكل حالة قائمة الانتقالات المسموحة. دالة <code>change_status</code> ترفض أي انتقال غير موجود في القائمة برمز <code>409 Conflict</code> ورسالة تذكر المسموح التالي. الحالات النهائية <code>delivered</code> و<code>cancelled</code> لا تسمح بأي انتقال. وكل تغيير يسجَّل كـ <code>Event</code> في سجل التاريخ.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تتعامل مع التزامن (Race Conditions)؟</summary><div class="a">
+      <p>في <code>find_order(..., lock=True)</code> نستخدم <code>with_for_update()</code> أي <code>SELECT ... FOR UPDATE</code> داخل المعاملة عند تغيير الحالة، فيُقفل صف الطلب حتى انتهاء التعديل. على PostgreSQL هذا يمنع موظفين من قراءة حالة قديمة وتغييرها معاً. على SQLite (تطوير/اختبار) القفل غير مدعوم لكن الكتابة متسلسلة أصلاً. كذلك عملية الـ Seed محمية بقفل Redis <code>SET NX EX 30</code>.</p>
+    </div></details>
+
+    <details class="q"><summary>ما هو Idempotency-Key وكيف طبقته؟</summary><div class="a">
+      <p>هو مفتاح يرسله العميل مع طلب POST لمنع تكرار العملية عند إعادة المحاولة بسبب انقطاع الشبكة. نخزن في Redis تحت <code>idem:{user_id}:{key}</code>: بصمة SHA-256 للجسم، الحالة (<code>busy</code> أو <code>done</code>)، والاستجابة. أول طلب يبدأ التنفيذ ويترك حالة busy؛ الطلب المتزامن الثاني يأخذ 409؛ بعد الانتهاء إعادة الإرسال بنفس الجسم ترجع نفس الاستجابة دون إنشاء طلب جديد؛ وإرسال نفس المفتاح بجسم مختلف يرجع 422.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف يعمل التتبع اللحظي SSE؟ ولماذا ليس WebSocket؟</summary><div class="a">
+      <p>التتبع هنا أحادي الاتجاه: السيرفر يرسل تحديثات الحالة والعميل يستمع فقط، لذا SSE أخف وأبسط (HTTP عادي، يعمل عبر البروكسيات، إعادة اتصال تلقائية في المتصفح). عند تغيير الحالة ننشر JSON على قناة Redis <code>order:{code}</code>؛ نقطة <code>/api/track/{code}/live</code> تشترك بالقناة وتعيد <code>StreamingResponse</code> من نوع <code>text/event-stream</code>، مع ping كل 15 ثانية. استخدام Redis Pub/Sub يجعل التحديث يعمل حتى لو كان الطلب على worker مختلف. WebSocket كان سيكون الأنسب لو احتجنا اتصالاً ثنائي الاتجاه مثل الدردشة.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تحمي صفحة التتبع العامة للزبون؟</summary><div class="a">
+      <p>لا تحتاج تسجيل دخول لكنها لا تعرض بيانات حساسة: الاسم الأول فقط، ورقم الهاتف مُقنّع (أول 3 أرقام + ••••• + آخر رقمين)، ولا يُعرض السعر إطلاقاً، ولا بيانات الموظف. الرمز عشوائي 5 أحرف من مجموعة بلا أحرف ملتبسة (بدون 0/O/1/I) ومقاوم للتخمين مع Rate Limit 30 طلباً/دقيقة. أي رمز غير موجود يرجع 404.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف طبقت Rate Limiting؟</summary><div class="a">
+      <p>دالة <code>rate_limit(name, limit, seconds)</code> تُستخدم كاعتمادية FastAPI. تأخذ IP من <code>X-Forwarded-For</code> أو <code>request.client.host</code>، وتنفذ <code>INCR</code> على مفتاح <code>rate:{name}:{ip}</code>، وتضبط <code>EXPIRE</code> عند أول طلب. عند تجاوز الحد ترجع 429 مع <code>Retry-After</code> من TTL. الحدود: login 5/د، track 30/د، live 10/د، ai 20/د.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف يدير المساعد الذكي قاعدة البيانات؟ هل يمكنه تخريب شيء؟</summary><div class="a">
+      <p>لا، لأنه لا يكتب SQL ولا يتصل بقاعدة البيانات مباشرة. نستخدم Tool Calling: نعرّف 5 أدوات بمخططات JSON، والنموذج يطلب تنفيذ أداة، فينفذها كودنا عبر نفس دوال <code>orders.py</code>. إذا خالف النموذج قواعد العمل (مثلاً طلب تسليم جهاز لم يُصلَّح) نرجع له الخطأ ونعمل rollback ونكمل الحوار. الحلقة محدودة بست جولات كحد أقصى، والمحتوى مقطوع عند 4000 حرف لكل رسالة، والنموذج لا يرى إلا ما تسمح به الأدوات. الـ Prompt يطلب منه الرد بلغة آخر رسالة (كشف الحروف العربية)، وعدم اختراع أكواد أو أرقام.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تختبر المساعد الذكي بدون استهلاك رصيد أو إنترنت؟</summary><div class="a">
+      <p>في الاختبارات نستبدل <code>AsyncOpenAI</code> باستخدام <code>monkeypatch</code> بفئة وهمية تُرجع ردوداً مُعدّة مسبقاً: مرة استدعاء أداة ثم نصاً نهائياً. هكذا نختبر أن الأداة نُفذت وأن تغيير الحالة تم فعلاً، ونختبر أيضاً حالة رفض أداة تخالف القواعد والتأكد من أن النتيجة <code>ok=false</code> دون أي اتصال بالإنترنت. كذلك نستخدم <code>fakeredis</code> بدل Redis الحقيقي.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تستورد CSV بصورة متسامحة مع الأخطاء؟</summary><div class="a">
+      <p>نقرأ الملف بحد أقصى 1MB ونتحقق أنه UTF-8 (مع دعم BOM عبر utf-8-sig). نطبّع أسماء الأعمدة ونستخدم نفس نموذج <code>OrderIn</code> لكل صف، فنحصل على نفس التحقق (مثلاً رقم هاتف سوري يبدأ 09، سعر غير سالب). الصفوف الصحيحة تُنشأ ضمن نفس منطق <code>create_order</code>، والخاطئة تُرجع مع رقم السطر ورسالة الخطأ، فلا يفشل الملف كله بسبب صف واحد.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف تعمل الإحصائيات مع الكاش؟ ومتى تفسد البيانات؟</summary><div class="a">
+      <p>نستخدم Cache-Aside: نقرأ المفتاح <code>stats</code> من Redis، إن وُجد نرجعه، وإلا نحسب العدّادات من قاعدة البيانات ونخزنه 60 ثانية. أي عملية كتابة (إنشاء، تعديل، تغيير حالة، حذف) تحذف المفتاح فوراً، فلا يرى المستخدم بيانات قديمة بعد التغيير. الهدف تقليل الاستعلامات المتكررة على لوحة التحكم.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف استخدمت BackgroundTasks ولماذا؟</summary><div class="a">
+      <p>بعد أن نرجع الاستجابة للعميل، نرسل SMS للزبون عبر مهمة خلفية <code>send_sms</code>، بدل إبطاء الاستجابة. في المشروع الحالي الإرسال محاكاة بتسجيل الرسالة في اللوج لأن الـ SMS مثلاً يخزن في قاعدة البيانات أصلاً ضمن نفس المعاملة. للبوّابة الحقيقية يكفي تعديل <code>send_sms</code>. في الإنتاج الثقيل يُفضّل طابور مهام مثل Celery/RQ مع إعادة محاولات، وهذا مذكور كنقطة تطوير.</p>
+    </div></details>
+
+    <details class="q"><summary>ماذا يحدث عند إقلاع التطبيق (Lifespan)؟</summary><div class="a">
+      <p>نتحقق من اتصال Redis عبر <code>ping</code>. إذا كان <code>SEED_DEMO_DATA</code> مفعلاً نأخذ قفل Redis <code>seed-lock</code> بـ NX وEX=30، ثم نتحقق أن جدول المستخدمين فارغ ونضيف بيانات تجريبية واقعية: مالك وفنيان و12 عميلاً و16 طلباً بحالات وتواريخ وسجل أحداث ورسائل SMS. عند الإيقاف نغلق اتصال Redis ومحرك قاعدة البيانات.</p>
+    </div></details>
+
+    <details class="q"><summary>كيف جهزت المشروع للنشر؟</summary><div class="a">
+      <p>Dockerfile متعدد المراحل: مرحلة تبني الاعتماديات بـ uv ثم صورة نهائية <code>python:3.12-slim</code> بمستخدم غير root، مع HEALTHCHECK ونقطة بدء تنفذ <code>alembic upgrade head</code> ثم <code>fastapi run</code> بعاملين. Docker Compose يشغّل API وPostgreSQL وRedis مع healthchecks. render.yaml جاهز لمنصة Render مع Neon وUpstash. توجد نقاط <code>/health</code> (حياة) و<code>/ready</code> (تتحقق من DB وRedis وترجع 503 إن فشل شيء)، وميدلوير يضيف Request ID وزمن الاستجابة وهيدرات أمان، وGitHub Actions للتكامل المستمر.</p>
+    </div></details>
+
+    <details class="q"><summary>هل هناك نقاط ضعف أو أمور تقوم بها بشكل مختلف لو أعدت المشروع؟</summary><div class="a">
+      <p>نعم، وأحب أن أذكرها بصراحة:</p>
+      <ul>
+        <li>الـ Access Token لا يمكن إبطاله قبل انتهاء مدته (15 دقيقة)؛ يمكن إضافة قائمة إبطال في Redis إن لزم.</li>
+        <li>Rate limiting يعتمد على IP فقط؛ في الإنتاج يمكن ربطه بالمستخدم/API key واستخدام خوارزمية sliding window.</li>
+        <li>إرسال SMS محاكاة؛ الحل الإنتاجي طابور مهام مع إعادة محاولات وموفّر SMS/WhatsApp.</li>
+        <li>SSE مع Redis Pub/Sub لا يحتفظ بالأحداث للعملاء المنقطعين؛ يمكن استخدام Redis Streams أو استعلام الحالة عند إعادة الاتصال (وهو ما يحدث أصلاً عند فتح الصفحة).</li>
+        <li>الـ Seed وخدمة Redis أصبحا شرطاً للإقلاع؛ يمكن جعل Redis اختيارياً أو استخدام نمط Graceful Degradation.</li>
+        <li>الفهارس يمكن تحسينها للبحث النصي (مثلاً pg_trgm أو Full Text Search) بدل ILIKE عند كبر البيانات.</li>
+      </ul>
+    </div></details>
+
+  </div>
+</section>
+
+<section id="behavioral">
+  <h2>9) أسئلة سلوكية (Behavioral) وإجابات بنمط STAR</h2>
+  <div class="qa">
+    <details class="q"><summary>احكِ عن أصعب مشكلة تقنية واجهتها في المشروع وكيف حللتها.</summary><div class="a">
+      <p><b>الموقف:</b> كان هناك احتمال أن يستخدم المساعد الذكي أدوات تخالف قواعد العمل، فلو كتبت منطقاً منفصلاً له لأصبح لدينا مصدرا حقيقة.<br>
+      <b>المهمة:</b> توحيد قواعد العمل وضمان أن الذكاء الاصطناعي لا يستطيع كسرها.<br>
+      <b>الإجراء:</b> جعلت أدوات المساعد تستدعي نفس دوال <code>orders.py</code> المستخدمة في الـ API، ولففت الأخطاء (409/422) وأرجعتها للنموذج مع rollback حتى يصحح نفسه، وحددت عدد الجولات بـ 6.<br>
+      <b>النتيجة:</b> اختبار يثبت أن محاولة تسليم طلب غير منتهٍ تفشل بأمان، دون ازدواجية في الكود.</p>
+    </div></details>
+    <details class="q"><summary>كيف تتعلم تقنية جديدة؟</summary><div class="a">
+      <p>أبدأ بمشكلة حقيقية: مثلاً احتجت تحديثاً لحظياً للزبون فقارنت SSE وWebSocket وPolling، ثم طبقت SSE مع Redis Pub/Sub واختبرته فعلياً عبر smoke test يستمع للبث أثناء تغيير الحالة. أقرأ التوثيق الرسمي، أبني أصغر نموذج يعمل، ثم أضيف الاختبارات.</p>
+    </div></details>
+    <details class="q"><summary>كيف تتعامل مع الكود القديم أو مراجعة الكود (Code Review)؟</summary><div class="a">
+      <p>أفضل أن تكون المراجعة على أجزاء صغيرة مع سياق واضح. أستقبل الملاحظات بصدر رحب وأسأل عن السبب إن لم يكن واضحاً، وأركز على الاتساق والأمان وقابلية الاختبار. في المشروع حاولت الالتزام بأسلوب موحد وفحص تلقائي بـ ruff وحتى 115 حرفاً للسطر.</p>
+    </div></details>
+    <details class="q"><summary>أخبرني عن موقف عملت فيه تحت ضغط وقت.</summary><div class="a">
+      <p>مثال: قبل تسليم نسخة تجريبية كان يجب أن يعمل المشروع بنفس الأمر على أي جهاز. اعتمدت Docker Compose ونقاط فحص <code>/health</code> و<code>/ready</code> ثم كتبت smoke test شاملاً يختبر الدخول والطلب والتتبع اللحظي والمساعد. هذا حوّل التسليم اليدوي إلى عملية قابلة للتكرار. (عدّل القصة حسب تجربتك الشخصية الحقيقية.)</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="ask">
+  <h2>10) أسئلة تسألها أنت للمقابل في نهاية المقابلة</h2>
+  <ul>
+    <li>كيف يبدو هيكل الفريق وطريقة توزيع المهام بين الـ Backend والـ Frontend؟</li>
+    <li>ما التقنيات التي تستخدمونها حالياً في الـ Backend، وما خطة التطوير في السنة القادمة؟</li>
+    <li>كيف تتم مراجعة الكود والاختبارات والنشر (CI/CD) عندكم؟</li>
+    <li>ما أكبر تحدٍ تقني تواجهونه حالياً؟ وكيف يمكنني المساهمة فيه من أول شهر؟</li>
+    <li>كيف تقيسون نجاح المهندس الجديد في أول 90 يوماً؟</li>
+    <li>هل هناك فرص للتعلم واتخاذ قرارات تقنية أو حضور مؤتمرات وورش؟</li>
+  </ul>
+</section>
+
+<section id="english">
+  <h2>11) English Quick Answers (للتدريب)</h2>
+  <div class="qa">
+    <details class="q" open><summary>Tell me about Warsha.</summary><div class="a">
+      <p>Warsha is a repair-shop backend built with FastAPI and async SQLAlchemy. It manages repair orders through a strict state machine, gives customers live public tracking via a short code using Server-Sent Events over Redis Pub/Sub, supports CSV import, rate limiting, idempotent order creation, and a DeepSeek AI assistant with tool calling that reuses the same business rules as the API. It ships with Alembic migrations, 18 offline tests, and a multi-stage Docker image.</p>
+    </div></details>
+    <details class="q"><summary>How do you handle authentication?</summary><div class="a">
+      <p>OAuth2 password flow. Passwords are hashed with Argon2. A short-lived JWT access token (15 minutes) is sent as a Bearer token, and a refresh token is stored in an HttpOnly, SameSite=Strict cookie, with its jti tracked in Redis. Refresh tokens rotate on every use via atomic getdel, so reuse is rejected with 401. Roles are owner and technician, enforced with FastAPI dependencies.</p>
+    </div></details>
+    <details class="q"><summary>How does the AI assistant stay safe?</summary><div class="a">
+      <p>The model never touches the database. It can only request one of five tools, and those tools call the same functions used by the API. Rule violations return errors (like 409), we roll back and feed the error back to the model. The loop is capped at six tool rounds, and each message is truncated to 4,000 characters.</p>
+    </div></details>
+    <details class="q"><summary>How do you prevent duplicate orders?</summary><div class="a">
+      <p>Clients can send an Idempotency-Key header on POST /api/orders. We store a SHA-256 fingerprint of the body, a busy/done state and the response in Redis for 24 hours. A retry with the same key and body returns the original result, a different body returns 422, and a concurrent request gets 409.</p>
+    </div></details>
+    <details class="q"><summary>Why SSE instead of WebSockets?</summary><div class="a">
+      <p>Tracking is one-way: the server pushes status updates and the client only listens. SSE is simpler, uses plain HTTP, reconnects automatically in browsers and reuses Redis Pub/Sub so it works across multiple workers. WebSockets would be better for bidirectional features like chat.</p>
+    </div></details>
+    <details class="q"><summary>How is the project tested?</summary><div class="a">
+      <p>18 pytest tests run fully offline using fakeredis and a fake DeepSeek client via monkeypatch. They cover auth, roles, the status state machine, partial PATCH, idempotency, masked tracking, CSV error reporting, rate limiting, caching, cursor pagination, search and AI tool calls. There is also an end-to-end smoke test against a running server.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="improve">
+  <h2>12) لو سألوك: كيف تطوّر المشروع أكثر؟</h2>
+  <div class="grid two">
+    <div class="card"><h4>مراقبة وقياس</h4><p>إضافة OpenTelemetry وPrometheus metrics وتتبع موحد للـ Request ID عبر الخدمات.</p></div>
+    <div class="card"><h4>طابور مهام حقيقي</h4><p>Celery أو Dramatiq لإرسال SMS/WhatsApp مع إعادة محاولات وdead-letter queue.</p></div>
+    <div class="card"><h4>أمان أعمق</h4><p>إبطال Access Token عبر Redis، 2FA للمالك، تدقيق كامل للعمليات (Audit Log)، وسياسة كلمات مرور أقوى.</p></div>
+    <div class="card"><h4>أداء البحث</h4><p>فهرس نصي (PostgreSQL GIN / pg_trgm) بدل ILIKE، وترقيم صفحات مبني على (created_at, id).</p></div>
+    <div class="card"><h4>تجربة الـ AI</h4><p>ذاكرة محادثة مخزنة، تأكيد قبل العمليات الحساسة مثل الحذف، وتقييمات جودة (evals) للردود.</p></div>
+    <div class="card"><h4>التشغيل</h4><p>Redis حقيقي في التطوير عبر compose، اختبارات تكامل مع PostgreSQL حقيقية، وتوسيع الـ CI ليشمل smoke test على بيئة staging.</p></div>
+  </div>
+</section>
+
+<footer>
+  Warsha · دليل المشروع والمقابلة · تاريخ التوليد: 2026-12-25 · جميع البيانات والحسابات تجريبية.
+</footer>
+
+</div>
+</body>
+</html>

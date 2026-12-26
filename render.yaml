@@ -1,0 +1,22 @@
+# Render blueprint: New > Blueprint > pick this repo. Fill the secret values when asked.
+services:
+  - type: web
+    name: warsha
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL        # Neon connection string (postgresql://...); the app adapts it to asyncpg
+        sync: false
+      - key: DEEPSEEK_API_KEY    # optional: turns on the AI assistant
+        sync: false
+      - key: DEEPSEEK_MODEL
+        value: deepseek-v4.1-flash-free
+      - key: AI_BASE_URL         # OpenCode Console (OpenAI-compatible); for DeepSeek direct use https://api.deepseek.com + deepseek-chat
+        value: https://opencode.ai/inference/openai/v1
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"

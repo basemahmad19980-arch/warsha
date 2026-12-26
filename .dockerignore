@@ -1,0 +1,17 @@
+.venv
+.git
+.gitignore
+.env
+.env.*
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+*.db
+*.sqlite3
+*.log
+demo
+node_modules
+.neon
+tests
+warsha_interview_guide.html

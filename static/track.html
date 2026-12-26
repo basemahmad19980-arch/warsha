@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تتبّع جهازك · Warsha</title>
+  <link rel="stylesheet" href="/static/css/fonts.css">
+  <style>
+    :root { --paper:#efece5; --tag:#f3e3c3; --tag-edge:#e2cd9f; --ink:#22201b; --muted:#7a7262; --line:#d8c7a2; --accent:#d9480f; --ok:#2b7a4b;
+      --sans:"IBM Plex Sans Arabic",system-ui,sans-serif; --mono:"JetBrains Mono",monospace; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; background:var(--paper); font:15px/1.6 var(--sans); color:var(--ink); display:flex; justify-content:center; padding:28px 16px 40px; }
+    .wrap { width:100%; max-width:400px; }
+    .shop { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; font-size:13px; color:var(--muted); }
+    .shop b { color:var(--ink); font-weight:600; font-size:15px; }
+    .dot { width:8px; height:8px; background:var(--accent); display:inline-block; transform:rotate(45deg); border-radius:2px; margin-inline-end:6px; }
+
+    /* the repair tag */
+    .tag { position:relative; background:var(--tag); border:1px solid var(--tag-edge); border-radius:6px 6px 14px 14px; padding:40px 22px 22px;
+      box-shadow:0 1px 0 #fff8 inset, 0 18px 40px -20px #6b521f55; }
+    .tag::before { content:""; position:absolute; top:14px; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%;
+      background:var(--paper); box-shadow:inset 0 1px 2px #0003, 0 0 0 4px #e8d6ae; }
+    .code { font:600 30px/1 var(--mono); letter-spacing:.04em; text-align:center; direction:ltr; }
+    .device { text-align:center; margin-top:8px; font-weight:500; }
+    .owner { text-align:center; color:var(--muted); font-size:13px; }
+    .owner bdi { font-family:var(--mono); font-size:12px; }
+    .perf { border:0; border-top:2px dashed var(--line); margin:20px -22px; }
+    .now-label { font-size:13px; color:var(--muted); }
+    .now { font-size:26px; font-weight:700; line-height:1.25; margin-top:2px; }
+    .now small { display:block; font-size:13px; font-weight:400; color:var(--muted); direction:ltr; text-align:right; font-family:var(--mono); }
+    .now.ready { color:var(--ok); }
+    .live { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+    .live i { width:7px; height:7px; border-radius:50%; background:#b5ab96; }
+    .live.on i { background:var(--ok); box-shadow:0 0 0 0 #2b7a4b66; animation:pulse 1.8s infinite; }
+    @keyframes pulse { 70% { box-shadow:0 0 0 8px #2b7a4b00; } 100% { box-shadow:0 0 0 0 #2b7a4b00; } }
+
+    .steps { list-style:none; margin:18px 0 0; padding:0; }
+    .steps li { position:relative; padding:0 26px 16px 0; color:#a79c85; }
+    .steps li::before { content:""; position:absolute; right:4px; top:8px; width:10px; height:10px; border-radius:50%; border:2px solid #c9b78f; background:var(--tag); }
+    .steps li::after { content:""; position:absolute; right:9px; top:22px; bottom:2px; width:2px; background:#dcc9a1; }
+    .steps li:last-child::after { display:none; }
+    .steps li.done { color:var(--ink); }
+    .steps li.done::before { background:var(--ink); border-color:var(--ink); }
+    .steps li.done::after { background:var(--ink); }
+    .steps li.current::before { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px #d9480f26; }
+    .steps li.current { font-weight:600; }
+    .steps time { display:block; font:11px var(--mono); color:var(--muted); direction:ltr; text-align:right; font-weight:400; }
+    .steps .note { font-size:12px; color:var(--muted); font-weight:400; }
+    .changed { animation:glow 1.6s ease-out; }
+    @keyframes glow { 0% { background:#fff6; } 100% { background:transparent; } }
+
+    .foot { margin-top:16px; font-size:12px; color:var(--muted); text-align:center; }
+    .foot .mono { font-family:var(--mono); direction:ltr; unicode-bidi:embed; }
+    .missing { text-align:center; padding:40px 0; color:var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="shop"><span><span class="dot"></span><b>ورشة</b> · صيانة موبايلات ولابتوبات</span><span class="live" id="live"><i></i>مباشر</span></div>
+  <div class="tag" id="tag"><div class="missing">…</div></div>
+  <div class="foot">ستصلك رسالة عند جاهزية الجهاز · You will get an SMS when it is ready</div>
+</div>
+<script>
+  const AR = { received:"تم الاستلام", diagnosing:"قيد الفحص", waiting_parts:"بانتظار قطعة", repairing:"قيد الإصلاح",
+               ready:"جاهز للاستلام", delivered:"تم التسليم", cancelled:"ملغي" };
+  const EN = { received:"Received", diagnosing:"Diagnosing", waiting_parts:"Waiting for a part", repairing:"Repairing",
+               ready:"Ready for pickup", delivered:"Delivered", cancelled:"Cancelled" };
+  const code = location.pathname.split("/").pop().toUpperCase();
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const time = (iso) => new Date(iso).toLocaleString("en-GB", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+
+  async function load(highlight = false) {
+    const res = await fetch(`/api/track/${code}`);
+    if (!res.ok) {
+      document.getElementById("tag").innerHTML = `<div class="missing">لم نجد هذا الرقم<br><span style="font-family:var(--mono)">${esc(code)}</span></div>`;
+      return false;
+    }
+    const o = await res.json();
+    // the usual path, plus "waiting for a part" if it happened
+    const path = ["received", "diagnosing", "repairing", "ready", "delivered"];
+    if (o.events.some((e) => e.status === "waiting_parts")) path.splice(2, 0, "waiting_parts");
+    const seen = Object.fromEntries(o.events.map((e) => [e.status, e]));
+    const now = path.indexOf(o.status);
+
+    document.getElementById("tag").innerHTML = `
+      <div class="code">${o.code}</div>
+      <div class="device" dir="ltr">${esc(o.device)}</div>
+      <div class="owner">${esc(o.first_name)} · <bdi dir="ltr">${o.phone}</bdi></div>
+      <hr class="perf">
+      <div class="now-label">الحالة الآن</div>
+      <div class="now ${o.status === "ready" ? "ready" : ""}${highlight ? " changed" : ""}">${AR[o.status]}<small>${EN[o.status]}</small></div>
+      <ul class="steps">${(o.status === "cancelled" ? ["received", "cancelled"] : path).map((s, i) => {
+        const e = seen[s];
+        const cls = s === o.status ? "current done" : (e && (i < now || o.status === "cancelled")) ? "done" : "";
+        return `<li class="${cls}${highlight && s === o.status ? " changed" : ""}">${AR[s]}
+          ${e ? `<div class="note">${esc(e.note)}</div><time>${time(e.created_at)}</time>` : ""}</li>`;
+      }).join("")}</ul>`;
+    window.scrollTo(0, 0);
+    return true;
+  }
+
+  // live updates: the server pushes an event when the shop changes the status
+  function listen() {
+    const live = document.getElementById("live");
+    const source = new EventSource(`/api/track/${code}/live`);
+    source.onopen = () => live.classList.add("on");
+    source.onerror = () => live.classList.remove("on");
+    source.addEventListener("status", () => load(true));
+  }
+
+  load().then((found) => found && listen());
+</script>
+</body>
+</html>
